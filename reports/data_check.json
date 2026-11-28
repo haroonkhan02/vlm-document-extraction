@@ -1,0 +1,157 @@
+{
+  "synthetic": {
+    "dev": {
+      "documents": 60,
+      "images": 180,
+      "layouts": {
+        "classic": 20,
+        "compact": 20,
+        "modern": 20
+      },
+      "locales": {
+        "DE": 24,
+        "GB": 22,
+        "US": 14
+      },
+      "line_items": 314,
+      "rows_per_document": {
+        "min": 1,
+        "median": 5.0,
+        "max": 9
+      },
+      "optional_present": {
+        "vendor_tax_id": 41,
+        "due_date": 46,
+        "po_number": 28,
+        "shipping": 23
+      },
+      "ambiguous_invoice_dates": 7,
+      "totals_add_up": 60,
+      "scorer": {
+        "schema_valid_truths": 60,
+        "oracle_f1": 1.0,
+        "oracle_exact": 60,
+        "empty_recall": 0.0,
+        "blind_guess_f1": 0.03894839337877313,
+        "values": 1934
+      }
+    },
+    "test": {
+      "documents": 200,
+      "images": 600,
+      "layouts": {
+        "classic": 50,
+        "compact": 50,
+        "letter": 50,
+        "modern": 50
+      },
+      "locales": {
+        "DE": 71,
+        "GB": 63,
+        "US": 66
+      },
+      "line_items": 966,
+      "rows_per_document": {
+        "min": 1,
+        "median": 5.0,
+        "max": 9
+      },
+      "optional_present": {
+        "vendor_tax_id": 152,
+        "due_date": 139,
+        "po_number": 99,
+        "shipping": 66
+      },
+      "ambiguous_invoice_dates": 11,
+      "totals_add_up": 200,
+      "scorer": {
+        "schema_valid_truths": 200,
+        "oracle_f1": 1.0,
+        "oracle_exact": 200,
+        "empty_recall": 0.0,
+        "blind_guess_f1": 0.034662576687116566,
+        "values": 6120
+      }
+    }
+  },
+  "cord": {
+    "test": {
+      "receipts": 100,
+      "line_items": 271,
+      "rows_per_receipt": {
+        "min": 1,
+        "median": 2.0,
+        "max": 11
+      },
+      "labelled": {
+        "subtotal": 65,
+        "tax_amount": 40,
+        "total": 95
+      },
+      "item_fields_labelled": {
+        "description": 271,
+        "quantity": 237,
+        "unit_price": 67,
+        "amount": 268
+      },
+      "receipts_with_unpriced_sub_items": 7,
+      "rows_sum_to_subtotal": {
+        "matching": 59,
+        "checked": 63
+      },
+      "image_width": {
+        "min": 228,
+        "median": 864.0,
+        "max": 3024
+      },
+      "image_height": {
+        "min": 336,
+        "median": 1296.0,
+        "max": 4096
+      },
+      "scorer": {
+        "oracle_f1": 1.0,
+        "values": 1043
+      }
+    },
+    "validation": {
+      "receipts": 100,
+      "line_items": 235,
+      "rows_per_receipt": {
+        "min": 1,
+        "median": 2.0,
+        "max": 11
+      },
+      "labelled": {
+        "subtotal": 67,
+        "tax_amount": 47,
+        "total": 98
+      },
+      "item_fields_labelled": {
+        "description": 234,
+        "quantity": 215,
+        "unit_price": 50,
+        "amount": 234
+      },
+      "receipts_with_unpriced_sub_items": 9,
+      "rows_sum_to_subtotal": {
+        "matching": 60,
+        "checked": 66
+      },
+      "image_width": {
+        "min": 418,
+        "median": 864.0,
+        "max": 2376
+      },
+      "image_height": {
+        "min": 648,
+        "median": 1296.0,
+        "max": 4224
+      },
+      "scorer": {
+        "oracle_f1": 1.0,
+        "values": 945
+      }
+    }
+  }
+}
