@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
@@ -47,7 +48,7 @@ def test_distractors_differ_from_the_answers():
         record = sample_record(seed)
         names = {record.ship_to, record.truth["customer_name"], record.truth["vendor_name"]}
         assert len(names) == 3
-        assert record.order_date < record.invoice_date
+        assert record.order_date < record.invoice_date < date(2026, 10, 1)
         assert record.due_date is None or record.due_date > record.invoice_date
 
 

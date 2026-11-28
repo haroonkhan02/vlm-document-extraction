@@ -160,7 +160,7 @@ def sample_record(seed: int) -> Record:
     customer = _company(rng, locale, taken)
     ship_to = _company(rng, locale, taken)
 
-    invoice_date = date(2025, 1, 1) + timedelta(days=rng.randrange(0, 720))
+    invoice_date = date(2024, 10, 1) + timedelta(days=rng.randrange(0, 720))
     due_date = None
     if rng.random() < 0.75:
         due_date = invoice_date + timedelta(days=rng.choice((7, 14, 21, 30, 45)))
