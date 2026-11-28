@@ -21,8 +21,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+data = ["pyarrow>=15"]   # unpack the CORD parquet files
 
 [project.scripts]
+vlmdoc-download = "vlmdoc.download:main"
 vlmdoc-generate = "vlmdoc.generate:main"
 
 [tool.setuptools.packages.find]
