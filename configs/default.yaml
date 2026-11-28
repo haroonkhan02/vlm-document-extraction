@@ -2,8 +2,6 @@
 # document can be compared clean and degraded.
 synth:
   out_dir: data/synth
-  page_width: 1240      # A4 at about 150 dpi
-  page_height: 1754
   variants: [clean, scan, photo]
   splits:
     dev:                # for writing prompts

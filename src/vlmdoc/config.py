@@ -25,8 +25,6 @@ class SplitConfig:
 @dataclass(frozen=True)
 class SynthConfig:
     out_dir: str
-    page_width: int
-    page_height: int
     variants: tuple[str, ...]
     splits: dict[str, SplitConfig]
 
@@ -98,14 +96,10 @@ def parse_config(data: object) -> Config:
     synth = _build(SynthConfig, top.synth, "synth")
     if not isinstance(synth.splits, dict) or not synth.splits:
         raise ConfigError("synth.splits: expected at least one split")
-    if min(synth.page_width, synth.page_height) < 600:
-        raise ConfigError("synth: pages smaller than 600 px are not legible")
     splits = {k: _split(v, f"synth.splits.{k}") for k, v in synth.splits.items()}
     _seed_ranges_disjoint(splits)
     synth = SynthConfig(
         synth.out_dir,
-        synth.page_width,
-        synth.page_height,
         _choices(synth.variants, VARIANTS, "synth.variants"),
         splits,
     )

@@ -32,7 +32,6 @@ def test_missing_file(tmp_path):
         (("synth", "variants"), ["clean", "blurry"], "not in"),
         (("synth", "variants"), ["clean", "clean"], "duplicate"),
         (("synth", "variants"), [], "non-empty"),
-        (("synth", "page_width"), 300, "legible"),
         (("synth", "splits", "dev", "count"), 0, "positive"),
         (("synth", "splits", "dev", "layouts"), ["poster"], "not in"),
         (("synth", "splits", "dev", "seed"), 2100, "overlap"),
