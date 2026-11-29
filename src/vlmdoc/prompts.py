@@ -1,0 +1,98 @@
+"""The instructions sent with each image. All backends get exactly the same text.
+
+``basic`` names the keys and nothing else. ``rules`` adds how to read dates and
+numbers and which text belongs to which key. Both were compared on the dev splits
+only; the test splits were run with the one chosen there.
+"""
+
+from __future__ import annotations
+
+import hashlib
+
+TASKS = ("invoice", "receipt")
+STYLES = ("basic", "rules")
+
+_INVOICE_BASIC = """\
+Extract the data from this invoice image. Reply with one JSON object and nothing else.
+
+Keys: vendor_name, vendor_tax_id, customer_name, invoice_number, invoice_date, due_date,
+po_number, currency, subtotal, shipping, tax_rate, tax_amount, total, line_items.
+line_items is a list of objects with the keys description, quantity, unit_price, amount.
+"""
+
+_INVOICE_RULES = """\
+Extract the data from this invoice image. Reply with one JSON object and nothing else,
+with exactly these keys:
+
+- vendor_name: string, the company that issued the invoice
+- vendor_tax_id: string or null, the issuer's tax or VAT number
+- customer_name: string, the company being billed (not a separate delivery address)
+- invoice_number: string
+- invoice_date: string "YYYY-MM-DD", the date of the invoice (not the order date)
+- due_date: string "YYYY-MM-DD" or null
+- po_number: string or null, the purchase order or customer order reference
+- currency: "USD", "EUR" or "GBP"
+- subtotal: number, the net amount before shipping and tax
+- shipping: number or null
+- tax_rate: number, in percent (19 for 19 %)
+- tax_amount: number
+- total: number, the amount to pay
+- line_items: list with one object per table row, each with the keys
+  description (string), quantity (number), unit_price (number), amount (number)
+
+Rules:
+- Copy names, identifiers and descriptions exactly as printed.
+- Convert dates to YYYY-MM-DD. German invoices print day.month.year, British invoices
+  day/month/year and US invoices month/day/year.
+- Write numbers as plain JSON numbers: no currency symbols, no thousands separators,
+  a dot as the decimal mark. A printed "1.234,50" is 1234.5.
+- Use null for a value that is not printed. Do not calculate or guess it.
+"""
+
+_RECEIPT_BASIC = """\
+Extract the data from this receipt photo. Reply with one JSON object and nothing else.
+
+Keys: line_items, subtotal, tax_amount, total.
+line_items is a list of objects with the keys description, quantity, unit_price, amount.
+"""
+
+_RECEIPT_RULES = """\
+Extract the data from this photo of a shop or restaurant receipt from Indonesia.
+Reply with one JSON object and nothing else, with exactly these keys:
+
+- line_items: list with one object per purchased item, each with the keys
+  description (string), quantity (number or null), unit_price (number or null),
+  amount (number or null, the price of the whole line)
+- subtotal: number or null
+- tax_amount: number or null
+- total: number or null, the amount to pay
+
+Rules:
+- Every printed line with its own price is an item, including add-ons and extras.
+- Subtotal, tax, service charge, discount, total, payment and change lines are not items.
+- Amounts are in rupiah. Both "." and "," separate thousands, so "60.000" and "60,000"
+  are both the number 60000. Write plain JSON integers without separators.
+- unit_price is only the price of one piece when it is printed separately; otherwise null.
+- Use null for a value that is not printed. Do not calculate or guess it.
+"""
+
+_PROMPTS = {
+    ("invoice", "basic"): _INVOICE_BASIC,
+    ("invoice", "rules"): _INVOICE_RULES,
+    ("receipt", "basic"): _RECEIPT_BASIC,
+    ("receipt", "rules"): _RECEIPT_RULES,
+}
+
+
+def prompt_text(task: str, style: str = "rules") -> str:
+    try:
+        return _PROMPTS[task, style]
+    except KeyError:
+        raise ValueError(
+            f"unknown prompt {task!r}/{style!r}: tasks {TASKS}, styles {STYLES}"
+        ) from None
+
+
+def prompt_sha(task: str, style: str) -> str:
+    """Short fingerprint stored with a run, so replies are never mixed across wordings."""
+    return hashlib.sha256(prompt_text(task, style).encode()).hexdigest()[:12]

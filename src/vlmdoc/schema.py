@@ -32,6 +32,8 @@ ITEM_FIELDS = {
 # not every document prints these; the right answer is then null
 OPTIONAL_FIELDS = frozenset({"vendor_tax_id", "due_date", "po_number", "shipping"})
 CURRENCIES = ("USD", "EUR", "GBP")
+# the scalar fields a CORD receipt labels
+RECEIPT_FIELDS = ("subtotal", "tax_amount", "total")
 
 
 def _property(name: str, kind: str) -> dict:
@@ -65,12 +67,25 @@ def invoice_schema() -> dict:
     return _object(properties)
 
 
-_VALIDATOR = Draft202012Validator(invoice_schema())
+def receipt_schema() -> dict:
+    """The part of the invoice that CORD labels. Receipts often omit values, so any may be null."""
+    nullable = lambda kind: {"anyOf": [_property("", kind), {"type": "null"}]}  # noqa: E731
+    item = _object({name: nullable(kind) for name, kind in ITEM_FIELDS.items()})
+    properties: dict = {name: nullable("money") for name in RECEIPT_FIELDS}
+    properties["line_items"] = {"type": "array", "items": item}
+    return _object(properties)
 
 
-def validate(data: object) -> list[str]:
+# task name -> validator
+_VALIDATORS = {
+    "invoice": Draft202012Validator(invoice_schema()),
+    "receipt": Draft202012Validator(receipt_schema()),
+}
+
+
+def validate(data: object, task: str = "invoice") -> list[str]:
     """Schema violations as short messages, in a stable order. Empty means valid."""
-    errors = sorted(_VALIDATOR.iter_errors(data), key=lambda e: [str(p) for p in e.path])
+    errors = sorted(_VALIDATORS[task].iter_errors(data), key=lambda e: [str(p) for p in e.path])
     return [f"{'.'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors]
 
 
@@ -104,7 +119,7 @@ def _truncated(text: str) -> bool:
     return text.count("{") > text.count("}")
 
 
-def parse_reply(text: str) -> Reply:
+def parse_reply(text: str, task: str = "invoice") -> Reply:
     """Find the JSON object in a model reply and check it against the schema.
 
     A reply cut off mid-object is a failure, even if an inner object (one line
@@ -122,4 +137,4 @@ def parse_reply(text: str) -> Reply:
         value = _first_object(stripped)
     if value is None:
         return Reply(None, False, ("no JSON object in the reply",))
-    return Reply(value, clean, tuple(validate(value)))
+    return Reply(value, clean, tuple(validate(value, task)))
