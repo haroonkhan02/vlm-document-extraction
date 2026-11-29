@@ -1,0 +1,8 @@
+{
+  "backend": "mlx:Qwen3-VL-2B-Instruct-4bit",
+  "set": "cord:validation",
+  "prompt": "basic",
+  "prompt_sha": "374ae1cf940b",
+  "max_pixels": 1600000,
+  "max_tokens": 1500
+}

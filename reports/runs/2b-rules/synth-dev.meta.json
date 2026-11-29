@@ -1,0 +1,8 @@
+{
+  "backend": "mlx:Qwen3-VL-2B-Instruct-4bit",
+  "set": "synth:dev",
+  "prompt": "rules",
+  "prompt_sha": "676ba74e1e6b",
+  "max_pixels": 1600000,
+  "max_tokens": 1500
+}

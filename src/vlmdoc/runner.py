@@ -20,7 +20,7 @@ from vlmdoc.backends import Backend, make_backend
 from vlmdoc.config import Config, load_config
 from vlmdoc.generate import load_labels
 from vlmdoc.images import load_image
-from vlmdoc.prompts import STYLES, prompt_sha, prompt_text
+from vlmdoc.prompts import CHOSEN, STYLES, prompt_sha, prompt_text
 
 TASK_OF = {"synth": "invoice", "cord": "receipt"}
 
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--set", nargs="+", required=True, dest="sets", help="synth:test, ...")
     parser.add_argument("--backend", required=True, help="mlx:<model>, anthropic[:model] or fake")
     parser.add_argument("--name", required=True, help="folder under run.out_dir")
-    parser.add_argument("--prompt", choices=STYLES, default="rules")
+    parser.add_argument("--prompt", choices=STYLES, help="default: the one chosen on dev")
     parser.add_argument("--variants", nargs="+", help="default: every variant")
     parser.add_argument("--limit", type=int, help="only the first N documents of each set")
     args = parser.parse_args(argv)
@@ -163,18 +163,19 @@ def main(argv: list[str] | None = None) -> None:
     backend = make_backend(args.backend, config.run)
     for name, task, items in plan:
         out = run_path(config, args.name, name)
+        style = args.prompt or CHOSEN[task]
         settings = {
             "backend": backend.name,
             "set": name,
-            "prompt": args.prompt,
-            "prompt_sha": prompt_sha(task, args.prompt),
+            "prompt": style,
+            "prompt_sha": prompt_sha(task, style),
             "max_pixels": config.run.max_pixels,
             "max_tokens": config.run.max_tokens,
         }
         new = run(
             backend,
             items,
-            prompt_text(task, args.prompt),
+            prompt_text(task, style),
             config.run.max_pixels,
             out,
             settings,

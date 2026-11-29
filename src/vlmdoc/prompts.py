@@ -1,8 +1,11 @@
 """The instructions sent with each image. All backends get exactly the same text.
 
 ``basic`` names the keys and nothing else. ``rules`` adds how to read dates and
-numbers and which text belongs to which key. Both were compared on the dev splits
-only; the test splits were run with the one chosen there.
+numbers and which text belongs to which key. ``examples`` adds worked examples for
+the mistakes ``rules`` still made on the dev splits. All three were compared on the
+dev splits only (reports/prompt_dev.md), and ``CHOSEN`` records the result. On
+invoices ``examples`` read more dates correctly but made the model rename the
+``description`` key, so the plainer ``rules`` was kept there.
 """
 
 from __future__ import annotations
@@ -10,7 +13,8 @@ from __future__ import annotations
 import hashlib
 
 TASKS = ("invoice", "receipt")
-STYLES = ("basic", "rules")
+STYLES = ("basic", "rules", "examples")
+CHOSEN = {"invoice": "rules", "receipt": "examples"}
 
 _INVOICE_BASIC = """\
 Extract the data from this invoice image. Reply with one JSON object and nothing else.
@@ -76,15 +80,35 @@ Rules:
 - Use null for a value that is not printed. Do not calculate or guess it.
 """
 
+_INVOICE_EXAMPLES = (
+    _INVOICE_RULES
+    + """\
+- Never copy a date in its printed form. British "07/03/2025" is "2025-03-07", US
+  "07/03/2025" is "2025-07-03", German "07.03.2025" is "2025-03-07" and
+  "7 March 2025" is "2025-03-07".
+- Many invoices print no due date. Then due_date is null; never repeat another date.
+"""
+)
+
+_RECEIPT_EXAMPLES = (
+    _RECEIPT_RULES
+    + """\
+- description is the name of the item only. For a line "2 ICED TEA @5,000  10,000" it is
+  "ICED TEA", with quantity 2, unit_price 5000 and amount 10000.
+"""
+)
+
 _PROMPTS = {
     ("invoice", "basic"): _INVOICE_BASIC,
     ("invoice", "rules"): _INVOICE_RULES,
     ("receipt", "basic"): _RECEIPT_BASIC,
     ("receipt", "rules"): _RECEIPT_RULES,
+    ("invoice", "examples"): _INVOICE_EXAMPLES,
+    ("receipt", "examples"): _RECEIPT_EXAMPLES,
 }
 
 
-def prompt_text(task: str, style: str = "rules") -> str:
+def prompt_text(task: str, style: str) -> str:
     try:
         return _PROMPTS[task, style]
     except KeyError:
