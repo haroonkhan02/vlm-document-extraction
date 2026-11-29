@@ -36,6 +36,9 @@ def test_missing_file(tmp_path):
         (("synth", "splits", "dev", "layouts"), ["poster"], "not in"),
         (("synth", "splits", "dev", "seed"), 2100, "overlap"),
         (("cord", "files", "test", "sha256"), "abc", "64 hex"),
+        (("run", "max_pixels"), 0, "positive"),
+        (("run", "models"), {}, "at least one"),
+        (("run", "models", "qwen3vl-2b", "revision"), "main", "commit hash"),
     ],
 )
 def test_bad_values_are_rejected(raw, path, value, message):

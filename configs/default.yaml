@@ -28,3 +28,16 @@ cord:
       path: data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet
       bytes: 242080800
       sha256: 0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15
+
+# Model runs. Every backend gets the same resized image and the same prompt.
+run:
+  out_dir: outputs/runs
+  max_pixels: 1600000   # about 1070 x 1500 for an A4 page
+  max_tokens: 1500
+  models:               # local MLX conversions, pinned (Apache-2.0)
+    qwen3vl-2b:
+      repo: mlx-community/Qwen3-VL-2B-Instruct-4bit
+      revision: 9c4f5209e57b31f4b9dfba735de3fb983739c9cc
+    qwen3vl-4b:
+      repo: mlx-community/Qwen3-VL-4B-Instruct-4bit
+      revision: 2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b

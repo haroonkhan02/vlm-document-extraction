@@ -45,9 +45,24 @@ class CordConfig:
 
 
 @dataclass(frozen=True)
+class ModelRef:
+    repo: str
+    revision: str
+
+
+@dataclass(frozen=True)
+class RunConfig:
+    out_dir: str
+    max_pixels: int  # larger images are scaled down before any model sees them
+    max_tokens: int
+    models: dict[str, ModelRef]  # short name -> pinned Hugging Face repo
+
+
+@dataclass(frozen=True)
 class Config:
     synth: SynthConfig
     cord: CordConfig
+    run: RunConfig
 
 
 def _build(cls, data: object, where: str):
@@ -91,6 +106,21 @@ def _seed_ranges_disjoint(splits: dict[str, SplitConfig]) -> None:
             raise ConfigError(f"synth.splits: seed ranges of {first!r} and {second!r} overlap")
 
 
+def _run(data: object) -> RunConfig:
+    run = _build(RunConfig, data, "run")
+    for name in ("max_pixels", "max_tokens"):
+        value = getattr(run, name)
+        if not isinstance(value, int) or value < 1:
+            raise ConfigError(f"run.{name}: expected a positive integer")
+    if not isinstance(run.models, dict) or not run.models:
+        raise ConfigError("run.models: expected at least one model")
+    models = {k: _build(ModelRef, v, f"run.models.{k}") for k, v in run.models.items()}
+    for name, ref in models.items():
+        if len(str(ref.revision)) != 40:
+            raise ConfigError(f"run.models.{name}.revision: expected a full commit hash")
+    return RunConfig(run.out_dir, run.max_pixels, run.max_tokens, models)
+
+
 def parse_config(data: object) -> Config:
     top = _build(Config, data, "config")
     synth = _build(SynthConfig, top.synth, "synth")
@@ -110,7 +140,8 @@ def parse_config(data: object) -> Config:
     for name, entry in files.items():
         if len(str(entry.sha256)) != 64:
             raise ConfigError(f"cord.files.{name}.sha256: expected 64 hex characters")
-    return Config(synth, CordConfig(cord.out_dir, cord.repo, cord.revision, files))
+    cord = CordConfig(cord.out_dir, cord.repo, cord.revision, files)
+    return Config(synth, cord, _run(top.run))
 
 
 def load_config(path: str | Path = "configs/default.yaml") -> Config:

@@ -22,6 +22,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 data = ["pyarrow>=15"]   # unpack the CORD parquet files
+mlx = ["mlx-vlm>=0.8.1,<0.9; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+claude = ["anthropic>=1.0"]
 
 [project.scripts]
 vlmdoc-check = "vlmdoc.check:main"
