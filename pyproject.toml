@@ -29,6 +29,7 @@ claude = ["anthropic>=1.0"]
 vlmdoc-check = "vlmdoc.check:main"
 vlmdoc-download = "vlmdoc.download:main"
 vlmdoc-generate = "vlmdoc.generate:main"
+vlmdoc-report = "vlmdoc.report:main"
 vlmdoc-run = "vlmdoc.runner:main"
 
 [tool.setuptools.packages.find]
