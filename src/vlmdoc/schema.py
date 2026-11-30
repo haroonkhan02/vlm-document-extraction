@@ -32,6 +32,8 @@ ITEM_FIELDS = {
 # not every document prints these; the right answer is then null
 OPTIONAL_FIELDS = frozenset({"vendor_tax_id", "due_date", "po_number", "shipping"})
 CURRENCIES = ("USD", "EUR", "GBP")
+# keys a prompt may ask for only to keep their values out of other fields; never scored
+AUXILIARY_KEYS = ("customer_number",)
 # the scalar fields a CORD receipt labels
 RECEIPT_FIELDS = ("subtotal", "tax_amount", "total")
 
@@ -137,4 +139,5 @@ def parse_reply(text: str, task: str = "invoice") -> Reply:
         value = _first_object(stripped)
     if value is None:
         return Reply(None, False, ("no JSON object in the reply",))
+    value = {key: item for key, item in value.items() if key not in AUXILIARY_KEYS}
     return Reply(value, clean, tuple(validate(value, task)))

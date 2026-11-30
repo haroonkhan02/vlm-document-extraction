@@ -80,3 +80,9 @@ def test_truncated_reply_does_not_return_an_inner_object():
 def test_reply_without_an_object(text):
     reply = parse_reply(text)
     assert reply.data is None and not reply.schema_valid
+
+
+def test_auxiliary_keys_are_dropped_before_the_schema_check():
+    reply = parse_reply('{"customer_number": "C-1", "po_number": null}')
+    assert reply.data == {"po_number": None}
+    assert not any("customer_number" in error for error in reply.errors)

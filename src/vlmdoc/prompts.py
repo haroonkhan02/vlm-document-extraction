@@ -6,6 +6,12 @@ the mistakes ``rules`` still made on the dev splits. All three were compared on 
 dev splits only (reports/prompt_dev.md), and ``CHOSEN`` records the result. On
 invoices ``examples`` read more dates correctly but made the model rename the
 ``description`` key, so the plainer ``rules`` was kept there.
+
+``roles`` is an invoice-only follow-up for the 4B model, which took the delivery
+company for the customer and the customer number for a purchase order. It was written
+from its replies on the dev split. ``slots`` goes further and asks for the customer
+number under its own key, which the parser then drops, so the model has somewhere to
+put it other than ``po_number`` (reports/prompt_dev_4b.md).
 """
 
 from __future__ import annotations
@@ -13,7 +19,7 @@ from __future__ import annotations
 import hashlib
 
 TASKS = ("invoice", "receipt")
-STYLES = ("basic", "rules", "examples")
+STYLES = ("basic", "rules", "examples", "roles", "slots")
 CHOSEN = {"invoice": "rules", "receipt": "examples"}
 
 _INVOICE_BASIC = """\
@@ -90,6 +96,25 @@ _INVOICE_EXAMPLES = (
 """
 )
 
+_INVOICE_ROLES = (
+    _INVOICE_RULES
+    + """\
+- Two other companies than the issuer may be printed. customer_name is the one under
+  the billing heading, such as "Bill to", "Billed to" or "Sold to". The one under
+  "Ship to" or "Delivered to" only receives the goods: never use it as customer_name.
+- po_number is only a purchase order or order reference, labelled like "PO number",
+  "Order ref" or "P.O.". A customer or account number ("Customer no.", "Account",
+  "Cust") is not one. If no order reference is printed, po_number is null.
+"""
+)
+
+_INVOICE_SLOTS = (
+    _INVOICE_ROLES
+    + """\
+- Add one more key, customer_number: string or null, the customer or account number.
+"""
+)
+
 _RECEIPT_EXAMPLES = (
     _RECEIPT_RULES
     + """\
@@ -105,7 +130,13 @@ _PROMPTS = {
     ("receipt", "rules"): _RECEIPT_RULES,
     ("invoice", "examples"): _INVOICE_EXAMPLES,
     ("receipt", "examples"): _RECEIPT_EXAMPLES,
+    ("invoice", "roles"): _INVOICE_ROLES,
+    ("invoice", "slots"): _INVOICE_SLOTS,
 }
+
+
+def styles_for(task: str) -> tuple[str, ...]:
+    return tuple(style for style in STYLES if (task, style) in _PROMPTS)
 
 
 def prompt_text(task: str, style: str) -> str:
