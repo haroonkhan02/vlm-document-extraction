@@ -28,6 +28,7 @@ claude = ["anthropic>=1.0"]
 [project.scripts]
 vlmdoc-check = "vlmdoc.check:main"
 vlmdoc-checks = "vlmdoc.check_report:main"
+vlmdoc-demo = "vlmdoc.demo:main"
 vlmdoc-download = "vlmdoc.download:main"
 vlmdoc-errors = "vlmdoc.errors:main"
 vlmdoc-extract = "vlmdoc.extract:main"
