@@ -11,27 +11,26 @@ Turning pictures of invoices and receipts into validated JSON, and measuring how
 
 </div>
 
-![Four invoice layouts, each clean, scanned and photographed](assets/samples.jpg)
+![An invoice next to the values read with the old and new prompt](assets/demo.png)
 
-Work in progress. Two local models have been scored on all 100 CORD test receipts and on half of
-the synthetic test split. Next come the remaining synthetic documents, a fix for the field
-confusions described below, and a demo.
+Qwen3-VL-4B on the first unseen test invoice where the original prompt got one of two fields wrong.
 
 ## What it does
 
 - Reads an invoice or receipt image with a vision-language model and returns JSON in a fixed schema.
 - Runs Qwen3-VL locally on Apple silicon, with Claude as an optional second backend.
-- Scores every field as correct, wrong, missed or invented, and checks the schema separately.
-- Compares clean, scanned and photographed copies of the same invoice, then repeats the test on
-  real receipt photos.
+- Scores every field as correct, wrong, missed or invented, and labels each kind of mistake.
+- Flags replies that need a human look, using only the reply itself (schema and arithmetic).
+- Tests clean, scanned and photographed invoices with exact ground truth, plus real receipt photos.
 
 ```mermaid
 flowchart LR
     A[Invoice or receipt image] --> B[Vision-language model]
     B --> C[JSON reply]
     C --> D[Parse and schema check]
-    D --> E[Match line items]
-    E --> F[Precision and recall per field]
+    D --> E[Arithmetic checks]
+    D --> F[Match line items]
+    F --> G[Precision and recall per field]
 ```
 
 ## Results
@@ -46,49 +45,60 @@ Intervals are 95 % bootstrap intervals over documents.
 | CORD receipts | Qwen3-VL-2B | 100 % | 0.798 (0.758–0.836) | 0.509 | 34.0 % | 2.3 |
 | (100 photos) | Qwen3-VL-4B | 100 % | 0.883 (0.855–0.908) | 0.681 | 44.0 % | 4.2 |
 
-The synthetic set here is the first 100 of 200 test documents, each in three variants. Peak model
-memory was 2.8 GB for the 2B model and 4.0 GB for the 4B.
+The 4B model is ahead by 0.027 F1 on invoices (paired interval 0.018 to 0.037) and 0.085 on
+receipts (0.051 to 0.120), using 4.0 GB of peak model memory against 2.8 GB. It did not produce more
+fully correct invoices, because it repeated two mistakes: reporting the delivery company as the
+customer, and putting the customer number in an empty purchase order field. The 2B model mostly
+fails on dates, which it often copies as printed. Receipts are clearly harder, mainly item names,
+so the synthetic numbers should not be read as real-world accuracy.
 
-Invoice fields where the two models differ most:
+### Fixing the two confusions
 
-| Field (F1) | Qwen3-VL-2B | Qwen3-VL-4B |
-|---|---|---|
-| invoice_date | 0.613 | 0.990 |
-| due_date | 0.561 | 0.972 |
-| customer_name | 0.940 | 0.667 |
-| po_number | 0.794 | 0.674 |
+Both mistakes were reproduced on the development split. The prompt picked there adds a rule for
+each and asks for the customer number as a separate key, which is then dropped from the output. The
+old and new prompt were then compared on 100 test documents that no earlier run had read.
 
-The 4B model is ahead overall, by 0.027 on invoices (paired interval 0.018 to 0.037) and 0.085 on
-receipts (0.051 to 0.120), but a higher F1 did not give more fully correct invoices. It often
-reports the delivery company as the customer (98 of its 100 wrong names), and when no purchase
-order is printed it tends to put the customer number there (129 of 147 images). The 2B model
-mostly fails on dates: it copies them as printed, and fills in a due date on 71 of the 93 images
-that have none.
+| Qwen3-VL-4B, 200 unseen images | Field F1 | Fully correct | customer_name F1 | po_number F1 |
+|---|---|---|---|---|
+| Original prompt | 0.979 (0.976–0.982) | 32.0 % | 0.705 | 0.644 |
+| New prompt | 0.992 (0.990–0.994) | 69.5 % | 0.925 | 0.836 |
 
-Scans and photos differ from the clean pages by about 0.02 at most, and the layout held out from
-prompt writing (0.957 and 0.979) is in line with the others. Real receipts are clearly harder,
-mainly item names, so the synthetic numbers should not be read as real-world accuracy.
+The gain is 0.013 F1 (paired interval 0.010 to 0.016) at about the same speed. The largest remaining
+error is still the customer number in the purchase order field, in 31 of 200 images. In 30 of those
+the model left the customer number key empty.
 
-Full tables: [reports/results.md](reports/results.md). Prompt comparison on the development
-splits: [reports/prompt_dev.md](reports/prompt_dev.md).
+### Finding wrong documents without labels
+
+| Run, original prompt | Images with an error | Flagged | Flagged ones that were wrong | Wrong ones found |
+|---|---|---|---|---|
+| Invoices, 2B | 200 | 135 | 100 % | 67.5 % |
+| Invoices, 4B | 205 | 19 | 100 % | 9.3 % |
+| Receipts, 2B | 66 | 32 | 93.8 % | 45.5 % |
+| Receipts, 4B | 56 | 11 | 90.9 % | 17.9 % |
+
+A flag is almost always worth checking, but a passing reply is no guarantee. Broken formats and
+wrong sums are caught. A value copied from the wrong place contradicts nothing, and that is most of
+what the 4B model gets wrong.
+
+Details: [all test fields](reports/results.md), [error types](reports/error_analysis.md),
+[checks](reports/consistency_checks.md), [prompt on unseen documents](reports/prompt_heldout.md),
+and prompt choice on the development split for the [2B](reports/prompt_dev.md) and
+[4B](reports/prompt_dev_4b.md) models.
 
 ## Data
 
-| Set | Documents | Images | Use |
-|---|---|---|---|
-| Synthetic dev | 60 | 180 | writing prompts |
-| Synthetic test | 200 | 600 | reported results; includes a held-out layout |
-| CORD v2 validation | 100 | 100 | writing prompts for receipts |
-| CORD v2 test | 100 | 100 | reported results on real photos |
+![Four invoice layouts, each clean, scanned and photographed](assets/samples.jpg)
 
-The synthetic invoices are generated from a seed, so the ground truth is exact. They vary in
-layout, label wording, column order, and date and number formats (US, German, British), and they
-contain look-alike distractors such as an order date and a delivery company. All companies and
-addresses are invented. Counts and checks are in [reports/data_check.md](reports/data_check.md).
+The synthetic invoices are generated from a seed, so the ground truth is exact. There are 60
+development and 200 test documents, each in three variants; test documents 0–99 give the model table
+and 100–199 were kept for the prompt fix. They vary in layout, wording, column order and US, German
+or British formats, include one layout held out from prompt writing, and contain look-alike
+distractors. All companies are invented. Counts are in [reports/data_check.md](reports/data_check.md).
 
 [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (Park et al., CC BY 4.0) is a set
-of photographed Indonesian receipts. It labels line items, subtotal, tax and total, so only those
-are scored. The images are downloaded by script and not stored in this repository.
+of photographed Indonesian receipts, with 100 used for prompts and 100 for results. Only labelled
+fields are scored: line items, subtotal, tax and total. The images are downloaded by script and
+not stored here.
 
 ## Getting started
 
@@ -99,34 +109,35 @@ source .venv/bin/activate
 
 vlmdoc-generate            # synthetic splits -> data/synth
 vlmdoc-download            # CORD receipts, about 480 MB -> data/cord
-vlmdoc-check               # data report and sample sheet
 pytest
 ```
 
-Run a model and build the tables. The first run downloads the weights (1.8 GB and 3.1 GB), and an
-interrupted run continues where it stopped.
+Local models need Apple silicon; the rest does not. The command below prints the data from one
+image and a `check_by_hand` list. A first run downloads 1.8 GB (2B) or 3.1 GB (4B) of weights.
+
+```bash
+vlmdoc-extract data/synth/test/images/test-0150_photo.jpg --backend mlx:qwen3vl-4b --prompt slots
+```
+
+Reproduce the two experiments. Interrupted runs continue where they stopped. `rules` stays the
+default invoice prompt so that the model table can be rerun, and `slots` is the new one.
 
 ```bash
 for model in qwen3vl-2b qwen3vl-4b; do
   vlmdoc-run --set synth:test cord:test --backend mlx:$model --name $model --limit 100
 done
-vlmdoc-report --names qwen3vl-2b qwen3vl-4b --set synth:test cord:test
-```
-
-The model replies behind the tables are committed, so they can be rescored without running a model:
-
-```bash
+for style in rules slots; do
+  vlmdoc-run --set synth:test --backend mlx:qwen3vl-4b --prompt $style --name 4b-$style-held \
+    --variants clean photo --skip 100
+done
+# rebuild the tables from the committed replies, no model needed
 vlmdoc-report --names qwen3vl-2b qwen3vl-4b --set synth:test cord:test \
   --runs-dir reports/runs --export ""
+vlmdoc-errors --names qwen3vl-2b qwen3vl-4b --set synth:test cord:test
+vlmdoc-checks --names qwen3vl-2b qwen3vl-4b --set synth:test cord:test
 ```
 
-The Claude backend requires an Anthropic API key in `ANTHROPIC_API_KEY`. It is covered by mocked
-tests only and has no results here.
-
-```bash
-uv pip install -e ".[claude]"
-vlmdoc-run --set synth:test --backend anthropic --name claude --limit 20
-```
+The Claude backend (`--backend anthropic`) requires an Anthropic API key and has no results here.
 
 ## Repository structure
 
@@ -138,11 +149,9 @@ src/vlmdoc/
   prompts.py           instructions shared by all backends
   backends.py          MLX, Claude and fake backends
   runner.py            resumable runs, one JSON line per image
-  schema.py            output schema and reply parsing
-  normalize.py         comparing dates, money and text by meaning
-  score.py             field and line-item matching
-  evaluate.py          metrics and bootstrap intervals
-  report.py            result tables
+  schema.py normalize.py score.py     parsing, comparing by meaning, row matching
+  evaluate.py report.py errors.py     metrics, intervals, tables, error labels
+  checks.py extract.py demo.py        consistency checks, single image, figure
 reports/               result tables and stored replies
 tests/                 no dataset, model or network needed
 ```
@@ -154,19 +163,17 @@ tests/                 no dataset, model or network needed
 | Schema validity is scored apart from values | A right value in the wrong format shows up as exactly that |
 | Line items are matched one to one before scoring | A skipped row does not shift every row after it |
 | Values are compared by meaning | `1.234,50 €` equals `1234.5`; dates still have to be ISO |
-| Only labelled CORD fields are scored | Printed values without a label are not counted against a model |
-| Prompts were chosen on the development splits | The test splits play no part in the wording |
-| Intervals resample documents | Three variants of one invoice tend to succeed or fail together |
+| A separate key for the customer number | A look-alike value gets a place of its own |
+| Half of the test split was kept back | The prompt fix is measured on documents that did not motivate it |
 
 ## Limitations and future work
 
-- Invoice results cover half of the synthetic test split.
-- Prompts were compared with the 2B model only, so the 4B model may do better with other wording.
-- The customer name and purchase order confusions need to be reproduced and fixed on the
-  development split before the prompt changes. Constraining the output to the schema is another
-  option for the 2B model's format errors.
+- The new prompt was measured only with the 4B model on clean and photographed synthetic invoices.
+- Purchase order confusion is reduced, not solved. Fine-tuning or a second targeted question are
+  the next things to try.
+- The checks cannot see a value taken from the wrong place on the page.
 - Synthetic pages cover four layouts. The real data covers one country and four fields.
-- Only 4-bit local models have been measured.
+- Only 4-bit local models have been measured, without constraining the output to the schema.
 
 ## License
 
