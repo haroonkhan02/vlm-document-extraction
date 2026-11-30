@@ -1,0 +1,478 @@
+[
+  {
+    "set": "synth:dev",
+    "stored": {
+      "4b-rules": 40,
+      "4b-roles": 40,
+      "4b-slots": 40
+    },
+    "runs": {
+      "4b-rules": {
+        "images": 40,
+        "documents": 20,
+        "parsed": 40,
+        "schema_valid": 40,
+        "cut_off": 0,
+        "precision": 0.9711538461538461,
+        "recall": 0.9885807504078303,
+        "f1": 0.9797898140662894,
+        "f1_low": 0.9724607763935541,
+        "f1_high": 0.9859157761203328,
+        "row_f1": 1.0,
+        "exact": 12,
+        "median_latency_s": 10.710576479505107,
+        "median_output_tokens": 371.5,
+        "fields": {
+          "vendor_name": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "vendor_tax_id": {
+            "f1": 0.9846153846153847,
+            "tp": 32,
+            "fp": 1,
+            "fn": 0
+          },
+          "customer_name": {
+            "f1": 0.7,
+            "tp": 28,
+            "fp": 12,
+            "fn": 12
+          },
+          "invoice_number": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "invoice_date": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "due_date": {
+            "f1": 0.9836065573770492,
+            "tp": 30,
+            "fp": 1,
+            "fn": 0
+          },
+          "po_number": {
+            "f1": 0.6666666666666666,
+            "tp": 20,
+            "fp": 20,
+            "fn": 0
+          },
+          "currency": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "subtotal": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "shipping": {
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_rate": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_amount": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "total": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.description": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.quantity": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.unit_price": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.amount": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.row": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "by_variant": {
+          "clean": [
+            0.988673139158576,
+            20
+          ],
+          "photo": [
+            0.9709208400646203,
+            20
+          ]
+        },
+        "by_layout": {
+          "classic": [
+            0.9836065573770492,
+            14
+          ],
+          "compact": [
+            0.9655172413793104,
+            12
+          ],
+          "modern": [
+            0.9865470852017937,
+            14
+          ]
+        }
+      },
+      "4b-roles": {
+        "images": 40,
+        "documents": 20,
+        "parsed": 40,
+        "schema_valid": 40,
+        "cut_off": 0,
+        "precision": 0.983883964544722,
+        "recall": 0.9959216965742251,
+        "f1": 0.9898662342926632,
+        "f1_low": 0.9851023271092592,
+        "f1_high": 0.9940299293284368,
+        "row_f1": 1.0,
+        "exact": 22,
+        "median_latency_s": 11.447625895998499,
+        "median_output_tokens": 372.0,
+        "fields": {
+          "vendor_name": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "vendor_tax_id": {
+            "f1": 1.0,
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "customer_name": {
+            "f1": 0.925,
+            "tp": 37,
+            "fp": 3,
+            "fn": 3
+          },
+          "invoice_number": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "invoice_date": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "due_date": {
+            "f1": 0.9836065573770492,
+            "tp": 30,
+            "fp": 1,
+            "fn": 0
+          },
+          "po_number": {
+            "f1": 0.7407407407407407,
+            "tp": 20,
+            "fp": 14,
+            "fn": 0
+          },
+          "currency": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "subtotal": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "shipping": {
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_rate": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_amount": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "total": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.description": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.quantity": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.unit_price": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.amount": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.row": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "by_variant": {
+          "clean": [
+            0.9951298701298701,
+            20
+          ],
+          "photo": [
+            0.9846153846153847,
+            20
+          ]
+        },
+        "by_layout": {
+          "classic": [
+            0.9944994499449945,
+            14
+          ],
+          "compact": [
+            0.9819819819819819,
+            12
+          ],
+          "modern": [
+            0.9910313901345291,
+            14
+          ]
+        }
+      },
+      "4b-slots": {
+        "images": 40,
+        "documents": 20,
+        "parsed": 40,
+        "schema_valid": 40,
+        "cut_off": 0,
+        "precision": 0.9878640776699029,
+        "recall": 0.9959216965742251,
+        "f1": 0.991876523151909,
+        "f1_low": 0.9875101477935054,
+        "f1_high": 0.9958715975829043,
+        "row_f1": 1.0,
+        "exact": 27,
+        "median_latency_s": 10.86137916699954,
+        "median_output_tokens": 381.5,
+        "fields": {
+          "vendor_name": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "vendor_tax_id": {
+            "f1": 1.0,
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "customer_name": {
+            "f1": 0.925,
+            "tp": 37,
+            "fp": 3,
+            "fn": 3
+          },
+          "invoice_number": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "invoice_date": {
+            "f1": 0.975,
+            "tp": 39,
+            "fp": 1,
+            "fn": 1
+          },
+          "due_date": {
+            "f1": 0.9836065573770492,
+            "tp": 30,
+            "fp": 1,
+            "fn": 0
+          },
+          "po_number": {
+            "f1": 0.8163265306122449,
+            "tp": 20,
+            "fp": 9,
+            "fn": 0
+          },
+          "currency": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "subtotal": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "shipping": {
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_rate": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "tax_amount": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "total": {
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.description": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.quantity": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.unit_price": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.amount": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          },
+          "line_items.row": {
+            "f1": 1.0,
+            "tp": 192,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "by_variant": {
+          "clean": [
+            0.9975589910496339,
+            20
+          ],
+          "photo": [
+            0.986212489862125,
+            20
+          ]
+        },
+        "by_layout": {
+          "classic": [
+            0.9966923925027563,
+            14
+          ],
+          "compact": [
+            0.9819819819819819,
+            12
+          ],
+          "modern": [
+            0.9943757030371203,
+            14
+          ]
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "base": "4b-rules",
+        "other": "4b-roles",
+        "difference": 0.010076420226373783,
+        "low": 0.00514485161955765,
+        "high": 0.016066773601500935
+      },
+      {
+        "base": "4b-rules",
+        "other": "4b-slots",
+        "difference": 0.012086709085619596,
+        "low": 0.0067156962527349096,
+        "high": 0.018384112748067498
+      }
+    ]
+  }
+]
