@@ -1,0 +1,60 @@
+[
+  {
+    "run": "4b-rules-held",
+    "set": "synth:test",
+    "images": 200,
+    "wrong": 136,
+    "signals": {
+      "schema": {
+        "flagged": 0,
+        "caught": 0,
+        "precision": null,
+        "recall": 0.0,
+        "wrong_but_passed": 136
+      },
+      "arithmetic": {
+        "flagged": 6,
+        "caught": 6,
+        "precision": 1.0,
+        "recall": 0.04411764705882353,
+        "wrong_but_passed": 130
+      },
+      "either": {
+        "flagged": 6,
+        "caught": 6,
+        "precision": 1.0,
+        "recall": 0.04411764705882353,
+        "wrong_but_passed": 130
+      }
+    }
+  },
+  {
+    "run": "4b-slots-held",
+    "set": "synth:test",
+    "images": 200,
+    "wrong": 61,
+    "signals": {
+      "schema": {
+        "flagged": 0,
+        "caught": 0,
+        "precision": null,
+        "recall": 0.0,
+        "wrong_but_passed": 61
+      },
+      "arithmetic": {
+        "flagged": 6,
+        "caught": 6,
+        "precision": 1.0,
+        "recall": 0.09836065573770492,
+        "wrong_but_passed": 55
+      },
+      "either": {
+        "flagged": 6,
+        "caught": 6,
+        "precision": 1.0,
+        "recall": 0.09836065573770492,
+        "wrong_but_passed": 55
+      }
+    }
+  }
+]
