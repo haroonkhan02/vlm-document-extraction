@@ -65,7 +65,7 @@ old and new prompt were then compared on 100 test documents that no earlier run 
 
 The gain is 0.013 F1 (paired interval 0.010 to 0.016) at about the same speed. The largest remaining
 error is still the customer number in the purchase order field, in 31 of 200 images. In 30 of those
-the model left the customer number key empty.
+the model left the customer number key out.
 
 ### Finding wrong documents without labels
 
@@ -96,9 +96,9 @@ or British formats, include one layout held out from prompt writing, and contain
 distractors. All companies are invented. Counts are in [reports/data_check.md](reports/data_check.md).
 
 [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (Park et al., CC BY 4.0) is a set
-of photographed Indonesian receipts, with 100 used for prompts and 100 for results. Only labelled
-fields are scored: line items, subtotal, tax and total. The images are downloaded by script and
-not stored here.
+of photographed Indonesian receipts: 24 validation receipts were used to compare prompts and 100 test
+receipts give the results. Only labelled fields are scored: line items, subtotal, tax and total. The
+images are downloaded by script and not stored here.
 
 ## Getting started
 
