@@ -1,0 +1,428 @@
+[
+  {
+    "run": "qwen3vl-2b",
+    "set": "synth:test",
+    "images": 300,
+    "wrong_images": 200,
+    "errors": 560,
+    "categories": [
+      {
+        "field": "line_items.description",
+        "category": "missed",
+        "count": 105
+      },
+      {
+        "field": "invoice_date",
+        "category": "not in ISO form",
+        "count": 84
+      },
+      {
+        "field": "due_date",
+        "category": "not in ISO form",
+        "count": 67
+      },
+      {
+        "field": "due_date",
+        "category": "invented: invoice date repeated",
+        "count": 43
+      },
+      {
+        "field": "po_number",
+        "category": "letter O and zero mixed up",
+        "count": 30
+      },
+      {
+        "field": "line_items.amount",
+        "category": "wrong number",
+        "count": 25
+      },
+      {
+        "field": "invoice_date",
+        "category": "order date",
+        "count": 20
+      },
+      {
+        "field": "due_date",
+        "category": "invented: not in ISO form",
+        "count": 17
+      },
+      {
+        "field": "customer_name",
+        "category": "took the ship-to company",
+        "count": 16
+      },
+      {
+        "field": "line_items.unit_price",
+        "category": "wrong number",
+        "count": 16
+      },
+      {
+        "field": "line_items.amount",
+        "category": "missed",
+        "count": 14
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "missed",
+        "count": 14
+      },
+      {
+        "field": "line_items.unit_price",
+        "category": "missed",
+        "count": 14
+      },
+      {
+        "field": "subtotal",
+        "category": "wrong number",
+        "count": 12
+      },
+      {
+        "field": "line_items.description",
+        "category": "different text",
+        "count": 11
+      },
+      {
+        "field": "invoice_date",
+        "category": "other date",
+        "count": 10
+      },
+      {
+        "field": "due_date",
+        "category": "invented: order date",
+        "count": 8
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "wrong number",
+        "count": 8
+      },
+      {
+        "field": "shipping",
+        "category": "invented: other",
+        "count": 8
+      },
+      {
+        "field": "total",
+        "category": "wrong number",
+        "count": 7
+      },
+      {
+        "field": "vendor_tax_id",
+        "category": "missed",
+        "count": 5
+      },
+      {
+        "field": "vendor_name",
+        "category": "different text",
+        "count": 4
+      },
+      {
+        "field": "due_date",
+        "category": "invented: other date",
+        "count": 3
+      },
+      {
+        "field": "customer_name",
+        "category": "different text",
+        "count": 2
+      },
+      {
+        "field": "due_date",
+        "category": "order date",
+        "count": 2
+      },
+      {
+        "field": "invoice_date",
+        "category": "day and month swapped",
+        "count": 2
+      },
+      {
+        "field": "line_items.row",
+        "category": "missing row",
+        "count": 2
+      },
+      {
+        "field": "po_number",
+        "category": "invented: customer number",
+        "count": 2
+      },
+      {
+        "field": "po_number",
+        "category": "invented: other",
+        "count": 2
+      },
+      {
+        "field": "tax_amount",
+        "category": "wrong number",
+        "count": 2
+      },
+      {
+        "field": "due_date",
+        "category": "day and month swapped",
+        "count": 1
+      },
+      {
+        "field": "due_date",
+        "category": "invoice date repeated",
+        "count": 1
+      },
+      {
+        "field": "invoice_number",
+        "category": "near miss",
+        "count": 1
+      },
+      {
+        "field": "line_items.description",
+        "category": "near miss",
+        "count": 1
+      },
+      {
+        "field": "shipping",
+        "category": "wrong number",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "run": "qwen3vl-4b",
+    "set": "synth:test",
+    "images": 300,
+    "wrong_images": 205,
+    "errors": 292,
+    "categories": [
+      {
+        "field": "po_number",
+        "category": "invented: customer number",
+        "count": 129
+      },
+      {
+        "field": "customer_name",
+        "category": "took the ship-to company",
+        "count": 98
+      },
+      {
+        "field": "vendor_tax_id",
+        "category": "invented: customer number",
+        "count": 18
+      },
+      {
+        "field": "po_number",
+        "category": "invented: other",
+        "count": 16
+      },
+      {
+        "field": "due_date",
+        "category": "invented: order date",
+        "count": 6
+      },
+      {
+        "field": "shipping",
+        "category": "invented: other",
+        "count": 6
+      },
+      {
+        "field": "due_date",
+        "category": "invented: invoice date repeated",
+        "count": 4
+      },
+      {
+        "field": "invoice_date",
+        "category": "day and month swapped",
+        "count": 2
+      },
+      {
+        "field": "line_items.amount",
+        "category": "wrong number",
+        "count": 2
+      },
+      {
+        "field": "subtotal",
+        "category": "wrong number",
+        "count": 2
+      },
+      {
+        "field": "customer_name",
+        "category": "different text",
+        "count": 1
+      },
+      {
+        "field": "customer_name",
+        "category": "near miss",
+        "count": 1
+      },
+      {
+        "field": "due_date",
+        "category": "order date",
+        "count": 1
+      },
+      {
+        "field": "invoice_date",
+        "category": "order date",
+        "count": 1
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "wrong number",
+        "count": 1
+      },
+      {
+        "field": "po_number",
+        "category": "near miss",
+        "count": 1
+      },
+      {
+        "field": "total",
+        "category": "wrong number",
+        "count": 1
+      },
+      {
+        "field": "vendor_name",
+        "category": "near miss",
+        "count": 1
+      },
+      {
+        "field": "vendor_tax_id",
+        "category": "near miss",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "run": "qwen3vl-2b",
+    "set": "cord:test",
+    "images": 100,
+    "wrong_images": 66,
+    "errors": 195,
+    "categories": [
+      {
+        "field": "line_items.description",
+        "category": "near miss",
+        "count": 91
+      },
+      {
+        "field": "line_items.amount",
+        "category": "wrong number",
+        "count": 29
+      },
+      {
+        "field": "line_items.row",
+        "category": "extra row",
+        "count": 26
+      },
+      {
+        "field": "line_items.description",
+        "category": "different text",
+        "count": 13
+      },
+      {
+        "field": "tax_amount",
+        "category": "wrong number",
+        "count": 11
+      },
+      {
+        "field": "total",
+        "category": "wrong number",
+        "count": 9
+      },
+      {
+        "field": "line_items.row",
+        "category": "missing row",
+        "count": 6
+      },
+      {
+        "field": "line_items.unit_price",
+        "category": "wrong number",
+        "count": 4
+      },
+      {
+        "field": "subtotal",
+        "category": "wrong number",
+        "count": 3
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "wrong number",
+        "count": 2
+      },
+      {
+        "field": "tax_amount",
+        "category": "missed",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "run": "qwen3vl-4b",
+    "set": "cord:test",
+    "images": 100,
+    "wrong_images": 56,
+    "errors": 123,
+    "categories": [
+      {
+        "field": "line_items.description",
+        "category": "near miss",
+        "count": 58
+      },
+      {
+        "field": "line_items.amount",
+        "category": "wrong number",
+        "count": 21
+      },
+      {
+        "field": "line_items.description",
+        "category": "different text",
+        "count": 10
+      },
+      {
+        "field": "total",
+        "category": "wrong number",
+        "count": 9
+      },
+      {
+        "field": "line_items.row",
+        "category": "extra row",
+        "count": 5
+      },
+      {
+        "field": "tax_amount",
+        "category": "wrong number",
+        "count": 5
+      },
+      {
+        "field": "line_items.row",
+        "category": "missing row",
+        "count": 4
+      },
+      {
+        "field": "subtotal",
+        "category": "wrong number",
+        "count": 4
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "missed",
+        "count": 3
+      },
+      {
+        "field": "line_items.quantity",
+        "category": "wrong number",
+        "count": 1
+      },
+      {
+        "field": "line_items.unit_price",
+        "category": "missed",
+        "count": 1
+      },
+      {
+        "field": "line_items.unit_price",
+        "category": "wrong number",
+        "count": 1
+      },
+      {
+        "field": "tax_amount",
+        "category": "missed",
+        "count": 1
+      }
+    ]
+  }
+]
