@@ -38,6 +38,8 @@ def test_items_are_ordered_by_document(folder):
     items = load_items(folder)
     assert [i.key for i in items[:3]] == [("d0", "clean"), ("d0", "photo"), ("d1", "clean")]
     assert len(load_items(folder, variants=["photo"], limit=2)) == 2
+    later = load_items(folder, variants=["clean"], skip=1)
+    assert later == load_items(folder, variants=["clean"])[1:]
 
 
 def go(folder, out, backend, **kwargs):

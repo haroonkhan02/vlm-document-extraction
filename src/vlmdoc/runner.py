@@ -20,7 +20,7 @@ from vlmdoc.backends import Backend, make_backend
 from vlmdoc.config import Config, load_config
 from vlmdoc.generate import load_labels
 from vlmdoc.images import load_image
-from vlmdoc.prompts import CHOSEN, STYLES, prompt_sha, prompt_text
+from vlmdoc.prompts import CHOSEN, STYLES, prompt_sha, prompt_text, styles_for
 
 TASK_OF = {"synth": "invoice", "cord": "receipt"}
 
@@ -51,11 +51,17 @@ def set_folder(config: Config, name: str) -> Path:
 
 
 def load_items(
-    folder: Path, variants: Sequence[str] | None = None, limit: int | None = None
+    folder: Path,
+    variants: Sequence[str] | None = None,
+    limit: int | None = None,
+    skip: int = 0,
 ) -> list[Item]:
-    """Document by document, so any finished prefix covers all variants of its documents."""
+    """Document by document, so any finished prefix covers all variants of its documents.
+
+    ``skip`` leaves out the first documents; ``limit`` then counts from there.
+    """
     items = []
-    for row in load_labels(folder)[:limit]:
+    for row in load_labels(folder)[skip:][:limit]:
         for variant, image in row["images"].items():
             if variants is None or variant in variants:
                 items.append(Item(row["id"], variant, folder / image))
@@ -149,17 +155,23 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--name", required=True, help="folder under run.out_dir")
     parser.add_argument("--prompt", choices=STYLES, help="default: the one chosen on dev")
     parser.add_argument("--variants", nargs="+", help="default: every variant")
-    parser.add_argument("--limit", type=int, help="only the first N documents of each set")
+    parser.add_argument("--limit", type=int, help="at most N documents of each set")
+    parser.add_argument("--skip", type=int, default=0, help="leave out the first N documents")
     args = parser.parse_args(argv)
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
+    if args.skip < 0:
+        parser.error("--skip cannot be negative")
     config = load_config(args.config)
     plan = []
     for name in args.sets:  # fail on a missing split before loading any model
         source, _ = split_set(name)
         folder = set_folder(config, name)
         variants = args.variants if source == "synth" else None
-        plan.append((name, TASK_OF[source], load_items(folder, variants, args.limit)))
+        task = TASK_OF[source]
+        if args.prompt and args.prompt not in styles_for(task):
+            parser.error(f"there is no {args.prompt!r} prompt for the {task} task")
+        plan.append((name, task, load_items(folder, variants, args.limit, args.skip)))
     backend = make_backend(args.backend, config.run)
     for name, task, items in plan:
         out = run_path(config, args.name, name)
